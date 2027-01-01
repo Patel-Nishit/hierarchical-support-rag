@@ -20,6 +20,7 @@ parse-docs = "support_rag.parse:main"
 chunk-docs = "support_rag.chunk:main"
 enrich-docs = "support_rag.enrich:main"
 ingest = "support_rag.ingest:main"
+search = "support_rag.retrieve:main"
 
 [build-system]
 requires = ["hatchling"]
