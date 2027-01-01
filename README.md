@@ -14,6 +14,27 @@ embed  -> BAAI/bge-small-en-v1.5, local on CPU, normalized 384-dim vectors
 store  -> Postgres + pgvector (HNSW) + tsvector (GIN); upsert by id, skip unchanged, delete stale
 ```
 
+## Retrieval
+
+```
+question -> vector search (bge, HNSW)  ┐
+         -> keyword search (tsvector)  ┴ reciprocal rank fusion -> cross-encoder rerank (top 20)
+         -> dedupe by node -> expand to full node + parent node for context
+```
+
+Keyword search catches exact tokens embeddings blur (`PGRST121` vs `PGRST122`). If the
+cross-encoder fails to load, reranking falls back to a Gemini batch scorer, then to the fused order.
+
+Early check on 13 hand-picked support questions (full eval set comes later):
+
+| Mode | Top-1 | Top-5 | MRR | Median latency (CPU) |
+|---|---|---|---|---|
+| Vector only | 9/13 | 10/13 | 0.73 | 72 ms |
+| Hybrid (RRF) | 8/13 | 12/13 | 0.77 | 126 ms |
+| Hybrid + MiniLM rerank | 9/13 | 13/13 | 0.81 | 2.3 s |
+
+`BAAI/bge-reranker-base` scored lower (MRR 0.73-0.76) and was 3-6x slower, so the smaller MiniLM cross-encoder is the default.
+
 ## Run it
 
 Needs Python 3.12, [uv](https://docs.astral.sh/uv/) and Postgres 16 with pgvector.
@@ -27,5 +48,6 @@ cp .env.example .env     # add GEMINI_API_KEY for page summaries (optional)
 uv sync
 uv run check-db          # Postgres + pgvector smoke test
 uv run ingest            # full pipeline; re-runs only embed what changed
+uv run search "what is PGRST122"
 uv run pytest
 ```
