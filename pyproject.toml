@@ -1,0 +1,43 @@
+[project]
+name = "support-rag"
+version = "0.1.0"
+description = "Support chatbot that answers only from cited docs."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai>=3.12.0",
+    "psycopg[binary]>=3.2",
+    "pydantic-settings>=2.4",
+    "pyyaml>=6.0.5",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.16.0",
+]
+
+[project.scripts]
+check-db = "support_rag.check_db:main"
+fetch-docs = "support_rag.fetch:main"
+parse-docs = "support_rag.parse:main"
+chunk-docs = "support_rag.chunk:main"
+enrich-docs = "support_rag.enrich:main"
+ingest = "support_rag.ingest:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/support_rag"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+# CPU-only PyTorch: the default wheel drags in ~2 GB of CUDA libraries we don't use.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
