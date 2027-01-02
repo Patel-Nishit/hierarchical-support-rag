@@ -39,6 +39,8 @@ def test_custom_anchor():
     s = make_section("Features [#rest-api-overview]")
     assert (s.heading, s.anchor) == ("Features", "rest-api-overview")
     assert make_section("With email").anchor == "with-email"
+    s = make_section("Call an endpoint every minute with [pg_cron](/docs/guides/database/extensions/pg_cron)")
+    assert (s.heading, s.anchor) == ("Call an endpoint every minute with pg_cron", "call-an-endpoint-every-minute-with-pg_cron")
 
 
 def test_chunk_tree_and_metadata():

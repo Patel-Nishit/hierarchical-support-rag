@@ -1,0 +1,1193 @@
+{
+ "config": {
+  "k": 5,
+  "rerank": true,
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "embedding": "BAAI/bge-small-en-v1.5",
+  "min_answer_score": 1.5,
+  "out_of_scope_score": -3.0
+ },
+ "n_answerable": 45,
+ "n_unanswerable": 10,
+ "section": {
+  "hit@1": 0.6222222222222222,
+  "hit@5": 0.9555555555555556,
+  "mrr": 0.7429629629629629
+ },
+ "page": {
+  "hit@1": 0.8444444444444444,
+  "hit@5": 0.9777777777777777,
+  "mrr": 0.9
+ },
+ "by_category": {
+  "ai": {
+   "hit@1": 1.0,
+   "hit@5": 1.0,
+   "mrr": 1.0
+  },
+  "api": {
+   "hit@1": 1.0,
+   "hit@5": 1.0,
+   "mrr": 1.0
+  },
+  "auth": {
+   "hit@1": 0.8571428571428571,
+   "hit@5": 1.0,
+   "mrr": 0.8928571428571429
+  },
+  "cron": {
+   "hit@1": 0.0,
+   "hit@5": 0.6666666666666666,
+   "mrr": 0.3333333333333333
+  },
+  "database": {
+   "hit@1": 0.3333333333333333,
+   "hit@5": 1.0,
+   "mrr": 0.611111111111111
+  },
+  "deployment": {
+   "hit@1": 0.3333333333333333,
+   "hit@5": 0.6666666666666666,
+   "mrr": 0.39999999999999997
+  },
+  "functions": {
+   "hit@1": 0.5,
+   "hit@5": 1.0,
+   "mrr": 0.75
+  },
+  "integrations": {
+   "hit@1": 1.0,
+   "hit@5": 1.0,
+   "mrr": 1.0
+  },
+  "local-development": {
+   "hit@1": 0.5,
+   "hit@5": 1.0,
+   "mrr": 0.6666666666666666
+  },
+  "observability": {
+   "hit@1": 1.0,
+   "hit@5": 1.0,
+   "mrr": 1.0
+  },
+  "platform": {
+   "hit@1": 0.6666666666666666,
+   "hit@5": 1.0,
+   "mrr": 0.8333333333333334
+  },
+  "queues": {
+   "hit@1": 0.5,
+   "hit@5": 1.0,
+   "mrr": 0.6666666666666666
+  },
+  "realtime": {
+   "hit@1": 0.6666666666666666,
+   "hit@5": 1.0,
+   "mrr": 0.8333333333333334
+  },
+  "security": {
+   "hit@1": 0.0,
+   "hit@5": 1.0,
+   "mrr": 0.24444444444444446
+  },
+  "self-hosting": {
+   "hit@1": 0.5,
+   "hit@5": 1.0,
+   "mrr": 0.625
+  },
+  "storage": {
+   "hit@1": 1.0,
+   "hit@5": 1.0,
+   "mrr": 1.0
+  }
+ },
+ "guardrail_gate": {
+  "answerable_blocked": 1,
+  "unanswerable_passed": 2,
+  "unanswerable_out_of_scope": 2
+ },
+ "median_ms": 1453,
+ "rows": [
+  {
+   "id": "a01",
+   "category": "ai",
+   "question": "which operator class do I use for an hnsw index with euclidean distance",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/ai/vector-indexes/hnsw-indexes#usage"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/ai/vector-indexes/hnsw-indexes#usage",
+    "https://supabase.com/docs/guides/ai/vector-indexes#distance-operators",
+    "https://supabase.com/docs/guides/ai/vector-indexes/hnsw-indexes#euclidean-l2-distance-vector_l2_ops",
+    "https://supabase.com/docs/guides/ai/vector-indexes/ivf-indexes#usage",
+    "https://supabase.com/docs/guides/ai/vector-indexes"
+   ],
+   "top_score": 6.729763984680176,
+   "ms": 1200,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a02",
+   "category": "ai",
+   "question": "how do i serve the openai edge function locally with my env file",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/ai/examples/openai#run-locally"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/ai/examples/openai#run-locally",
+    "https://supabase.com/docs/guides/ai/automatic-embeddings#step-4-create-the-edge-function",
+    "https://supabase.com/docs/guides/functions/development-environment#supabase-functions-serve",
+    "https://supabase.com/docs/guides/functions/secrets#local-secrets",
+    "https://supabase.com/docs/guides/functions/secrets#where-local-values-come-from"
+   ],
+   "top_score": 8.218108177185059,
+   "ms": 1405,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a03",
+   "category": "api",
+   "question": "why should I put my exposed tables in a separate api schema?",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/api/securing-your-api#dedicated-api-schemas"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/api/securing-your-api#dedicated-api-schemas",
+    "https://supabase.com/docs/guides/database/tables#schemas",
+    "https://supabase.com/docs/guides/database/extensions/wrappers/overview#security",
+    "https://supabase.com/docs/guides/functions/connect-to-postgres#using-supabase-js",
+    "https://supabase.com/docs/guides/auth/managing-user-data#accessing-user-data-via-api"
+   ],
+   "top_score": 3.381495952606201,
+   "ms": 1388,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a04",
+   "category": "api",
+   "question": "what privileges do new tables in public get by default for anon and authenticated",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/api/securing-your-api#default-privileges"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/api/securing-your-api#default-privileges",
+    "https://supabase.com/docs/guides/deployment/branching/working-with-branches#default-privileges-on-branches",
+    "https://supabase.com/docs/guides/api/securing-your-api#revoke-default-privileges",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security#grants-and-policies",
+    "https://supabase.com/docs/guides/self-hosting/restore-from-platform#step-3-prepare-your-self-hosted-instance"
+   ],
+   "top_score": 7.596831798553467,
+   "ms": 1048,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a05",
+   "category": "api",
+   "question": "how can I run my own check before every data api request",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/api/securing-your-api#configure-a-pre-request-function"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/api/securing-your-api#configure-a-pre-request-function",
+    "https://supabase.com/docs/guides/api/securing-your-api#pre-request-checks",
+    "https://supabase.com/docs/guides/api/securing-your-api#pre-request-examples",
+    "https://supabase.com/docs/guides/api/query-plans#production-use-with-pre-request-protection",
+    "https://supabase.com/docs/guides/observability/detecting#before-running-checks"
+   ],
+   "top_score": 7.993030548095703,
+   "ms": 1311,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a06",
+   "category": "auth",
+   "question": "why is ip_address empty in my auth audit logs",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/auth/audit-logs#log-format"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/auth/audit-logs#log-format",
+    "https://supabase.com/docs/guides/storage/debugging/logs#filter-by-ip-address",
+    "https://supabase.com/docs/guides/auth/auth-hooks/before-user-created-hook#examples",
+    "https://supabase.com/docs/guides/auth/auth-hooks/before-user-created-hook#inputs",
+    "https://supabase.com/docs/guides/auth/audit-logs"
+   ],
+   "top_score": 6.304502487182617,
+   "ms": 1338,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a07",
+   "category": "auth",
+   "question": "with secure email change on, how many emails does my send email hook have to send",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook#email-change-behavior-and-token-hash-mapping"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook#email-change-behavior-and-token-hash-mapping",
+    "https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook#what-to-send",
+    "https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook",
+    "https://supabase.com/docs/guides/auth/auth-smtp",
+    "https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook#email-sending-behavior"
+   ],
+   "top_score": 6.598606109619141,
+   "ms": 1296,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a08",
+   "category": "auth",
+   "question": "how do i sign in a user with a passkey in supabase-js",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/auth/passkeys#sign-in-with-a-passkey"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/auth/passkeys#how-does-it-work",
+    "https://supabase.com/docs/guides/auth/passkeys",
+    "https://supabase.com/docs/guides/auth/passkeys#register-a-passkey",
+    "https://supabase.com/docs/guides/auth/passkeys#sign-in-with-a-passkey",
+    "https://supabase.com/docs/guides/auth/social-sign-in/auth-keycloak#add-sign-in-code-to-your-client-app"
+   ],
+   "top_score": 7.262721061706543,
+   "ms": 1313,
+   "rank_section": 4,
+   "rank_page": 1
+  },
+  {
+   "id": "a09",
+   "category": "cron",
+   "question": "does cron.job_run_details get cleaned up automaticaly",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/cron/quickstart#clean-up-job-run-history"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/platform/upgrading#pg_cron-usage",
+    "https://supabase.com/docs/guides/cron/quickstart#clean-up-job-run-history",
+    "https://supabase.com/docs/guides/cron/quickstart#inspecting-job-runs",
+    "https://supabase.com/docs/guides/database/postgres/postgres-log-config#cronlog_statement",
+    "https://supabase.com/docs/guides/cron/quickstart#unschedule-a-job"
+   ],
+   "top_score": 7.032811164855957,
+   "ms": 1245,
+   "rank_section": 2,
+   "rank_page": 2
+  },
+  {
+   "id": "a10",
+   "category": "cron",
+   "question": "where in the dashboard do i create a cron job",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/cron/quickstart#schedule-a-job"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/cron",
+    "https://supabase.com/docs/guides/cron/quickstart#schedule-a-job",
+    "https://supabase.com/docs/guides/cron/quickstart#edit-a-job",
+    "https://supabase.com/docs/guides/cron/quickstart#activatedeactivate-a-job",
+    "https://supabase.com/docs/guides/api/creating-routes#create-a-table"
+   ],
+   "top_score": 6.203307151794434,
+   "ms": 1206,
+   "rank_section": 2,
+   "rank_page": 2
+  },
+  {
+   "id": "a11",
+   "category": "cron",
+   "question": "can I call an edge function every 30 seconds with pg_cron",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/cron/quickstart#invoke-supabase-edge-function-every-30-seconds"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/database/extensions/pg_net#call-an-endpoint-every-minute-with-pg_cron",
+    "https://supabase.com/docs/guides/database/extensions/pg_net#examples",
+    "https://supabase.com/docs/guides/functions/schedule-functions",
+    "https://supabase.com/docs/guides/functions/auth#service-to-service-calls",
+    "https://supabase.com/docs/guides/functions/schedule-functions#resources"
+   ],
+   "top_score": 5.486843109130859,
+   "ms": 1228,
+   "rank_section": null,
+   "rank_page": null
+  },
+  {
+   "id": "a12",
+   "category": "database",
+   "question": "which connection string should I use from serverless functions and why do prepared statements fail",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/database/connecting-to-postgres#pooler-transaction-mode"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/database/connecting-to-postgres#configure-your-client",
+    "https://supabase.com/docs/guides/database/connecting-to-postgres#pooler-transaction-mode",
+    "https://supabase.com/docs/guides/getting-started/quickstarts/laravel#set-up-the-postgres-connection-details",
+    "https://supabase.com/docs/guides/getting-started/quickstarts/redwoodjs#2-gather-database-connection-strings",
+    "https://supabase.com/docs/guides/database/prisma/prisma-troubleshooting#prepared-statement-already-exists"
+   ],
+   "top_score": 3.8707327842712402,
+   "ms": 1475,
+   "rank_section": 2,
+   "rank_page": 1
+  },
+  {
+   "id": "a13",
+   "category": "database",
+   "question": "how do I only let the author update their own post",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/database/postgres/column-level-security#policies-at-the-row-level",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security#write-a-policy-for-each-operation"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/local-development/testing/pgtap-extended#testing-focus-areas",
+    "https://supabase.com/docs/guides/self-hosting/updating#resolving-conflicts",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security#write-a-policy-for-each-operation",
+    "https://supabase.com/docs/guides/self-hosting/updating#how-to-update",
+    "https://supabase.com/docs/guides/auth/auth-anonymous/access-control#check-the-claim"
+   ],
+   "top_score": 1.2523843050003052,
+   "ms": 1685,
+   "rank_section": 3,
+   "rank_page": 3
+  },
+  {
+   "id": "a14",
+   "category": "database",
+   "question": "can I replicate only some columns of a table in a pipeline",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/database/replication/pipelines#selecting-specific-columns"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/database/replication/pipelines#selecting-specific-columns",
+    "https://supabase.com/docs/guides/database/replication/pipelines/snowflake#schema-change-support",
+    "https://supabase.com/docs/guides/database/replication/pipelines-faq#why-is-a-table-not-being-replicated",
+    "https://supabase.com/docs/guides/database/replication/pipelines#filtering-rows-with-a-predicate",
+    "https://supabase.com/docs/guides/database/replication/pipelines/bigquery#schema-change-support"
+   ],
+   "top_score": 8.189966201782227,
+   "ms": 1139,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a15",
+   "category": "deployment",
+   "question": "is it ok to just change my schema in the dashboard",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/deployment/maturity-model#prototyping"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/deployment/maturity-model#collaborating",
+    "https://supabase.com/docs/guides/getting-started/quickstarts/laravel#change-the-default-schema",
+    "https://supabase.com/docs/guides/api/using-custom-schemas#exposing-custom-schemas",
+    "https://supabase.com/docs/guides/deployment/database-migrations#diffing-changes",
+    "https://supabase.com/docs/guides/storage/schema/design#modifying-the-schema"
+   ],
+   "top_score": 4.301931381225586,
+   "ms": 1905,
+   "rank_section": null,
+   "rank_page": 1
+  },
+  {
+   "id": "a16",
+   "category": "deployment",
+   "question": "how do I give my staging branch its own seed file",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/deployment/branching/configuration#remote-specific-configuration"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/deployment/branching/configuration#remote-specific-configuration",
+    "https://supabase.com/docs/guides/deployment/branching/working-with-branches#using-orm-or-custom-seed-scripts",
+    "https://supabase.com/docs/guides/deployment/branching/github-integration#seeding",
+    "https://supabase.com/docs/guides/deployment/branching#how-branching-works",
+    "https://supabase.com/docs/guides/deployment/branching/github-integration#what-runs-on-each-push"
+   ],
+   "top_score": 4.666951656341553,
+   "ms": 1439,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a17",
+   "category": "deployment",
+   "question": "does a preview branch rerun all migrations from scratch",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/deployment/branching/working-with-branches#migration-and-seeding-behavior"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/deployment/branching/working-with-branches#rolling-back-migrations",
+    "https://supabase.com/docs/guides/deployment/branching/troubleshooting#rolling-back-migrations",
+    "https://supabase.com/docs/guides/deployment/branching/working-with-branches#seeding-behavior",
+    "https://supabase.com/docs/guides/deployment/branching/github-integration#migrations",
+    "https://supabase.com/docs/guides/deployment/branching/working-with-branches#migration-and-seeding-behavior"
+   ],
+   "top_score": 6.922714710235596,
+   "ms": 1302,
+   "rank_section": 5,
+   "rank_page": 1
+  },
+  {
+   "id": "a18",
+   "category": "functions",
+   "question": "where do i find the upstash redis rest url and token",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/functions/examples/upstash-redis#redis-database-setup"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/functions/examples/upstash-redis#redis-database-setup",
+    "https://supabase.com/docs/guides/functions/examples/upstash-redis#code",
+    "https://supabase.com/docs/guides/functions/examples/upstash-redis",
+    "https://supabase.com/docs/guides/functions/examples/upstash-redis#run-locally",
+    "https://supabase.com/docs/guides/functions/examples/rate-limiting"
+   ],
+   "top_score": 7.144474506378174,
+   "ms": 1609,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a19",
+   "category": "functions",
+   "question": "how do I catch errors in edge function background tasks",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/functions/background-tasks#handling-errors"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/functions/background-tasks",
+    "https://supabase.com/docs/guides/functions/background-tasks#handling-errors",
+    "https://supabase.com/docs/guides/functions/error-codes#edge_function_error",
+    "https://supabase.com/docs/guides/functions/error-handling#error-handling",
+    "https://supabase.com/docs/guides/functions/error-codes"
+   ],
+   "top_score": 7.701502323150635,
+   "ms": 1590,
+   "rank_section": 2,
+   "rank_page": 1
+  },
+  {
+   "id": "a20",
+   "category": "integrations",
+   "question": "how do vercel functions connect to supabase postgres without the database password",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/integrations/vercel-marketplace#connect-with-database-token-access"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/integrations/vercel-marketplace#connect-with-database-token-access",
+    "https://supabase.com/docs/guides/database/connecting-to-postgres/serverless-drivers#manual-configuration",
+    "https://supabase.com/docs/guides/platform/database-token-access",
+    "https://supabase.com/docs/guides/integrations/vercel-preview-branches#after-you-connect",
+    "https://supabase.com/docs/guides/getting-started/quickstarts/laravel#set-up-the-postgres-connection-details"
+   ],
+   "top_score": 8.865095138549805,
+   "ms": 1983,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a21",
+   "category": "local-development",
+   "question": "supabase db push --password exits with code 1 after upgrading the cli",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/local-development/cli/migrating-to-v3#database-passwords"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/local-development/cli/migrating-to-v3#database-passwords",
+    "https://supabase.com/docs/guides/local-development/cli/migrating-to-v3#removed-commands-and-flags",
+    "https://supabase.com/docs/guides/local-development/cli/migrating-to-v3",
+    "https://supabase.com/docs/guides/local-development/cli/migrating-to-v3#other-confirmation-changes",
+    "https://supabase.com/docs/guides/local-development/cli/migrating-to-v3#hosted-changes-need-confirmation"
+   ],
+   "top_score": 6.11536169052124,
+   "ms": 1844,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a22",
+   "category": "local-development",
+   "question": "what wins, a SUPABASE_ env variable or config.toml",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/local-development/local-and-hosted-projects#settings"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/local-development/cli/migrating-to-v3#flags-and-environment-variables-override-config",
+    "https://supabase.com/docs/guides/local-development/cli/migrating-to-v3#stricter-validation",
+    "https://supabase.com/docs/guides/local-development/local-and-hosted-projects#settings",
+    "https://supabase.com/docs/guides/local-development/local-and-hosted-projects#validation",
+    "https://supabase.com/docs/guides/local-development/running-multiple-local-projects#turn-on-the-stack-commands"
+   ],
+   "top_score": 3.9365386962890625,
+   "ms": 2102,
+   "rank_section": 3,
+   "rank_page": 3
+  },
+  {
+   "id": "a23",
+   "category": "observability",
+   "question": "can I run supabase inspect db on a postgres that isn't supabase",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/observability/inspect#connect-to-any-postgres-database"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/observability/inspect#connect-to-any-postgres-database",
+    "https://supabase.com/docs/guides/observability/inspect#the-inspect-db-command",
+    "https://supabase.com/docs/guides/observability/inspect#using-the-cli",
+    "https://supabase.com/docs/guides/local-development/cli/testing-and-linting#testing-your-database",
+    "https://supabase.com/docs/guides/observability/inspect#inspection-commands"
+   ],
+   "top_score": 8.946268081665039,
+   "ms": 1542,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a24",
+   "category": "observability",
+   "question": "how do i send my logs to sentry and what do i need",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/observability/log-drains#sentry"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/observability/log-drains#sentry",
+    "https://supabase.com/docs/guides/functions/examples/sentry-monitoring#2-add-the-sentry-deno-sdk",
+    "https://supabase.com/docs/guides/functions/logging#what-invocation-logs-contain",
+    "https://supabase.com/docs/guides/observability/log-drains#custom-endpoint",
+    "https://supabase.com/docs/guides/observability/log-drains"
+   ],
+   "top_score": 5.437504768371582,
+   "ms": 1262,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a25",
+   "category": "platform",
+   "question": "if 5 clients listen to a database change how many realtime messages is that",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/platform/manage-your-usage/realtime-messages#what-you-are-charged-for"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/platform/manage-your-usage/realtime-messages#what-you-are-charged-for",
+    "https://supabase.com/docs/guides/realtime/architecture#connecting-to-a-database",
+    "https://supabase.com/docs/guides/realtime/getting_started#5-send-and-receive-messages",
+    "https://supabase.com/docs/guides/realtime/broadcast#how-it-works",
+    "https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build#reflect-changes-live-realtime"
+   ],
+   "top_score": 7.036026954650879,
+   "ms": 1548,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a26",
+   "category": "platform",
+   "question": "what makes up the monthly bill on a paid plan",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/platform/billing-on-supabase#costs"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/platform/your-monthly-invoice#billing-cycle",
+    "https://supabase.com/docs/guides/platform/billing-on-supabase#costs",
+    "https://supabase.com/docs/guides/platform/your-monthly-invoice#discounted-line-items",
+    "https://supabase.com/docs/guides/platform/billing-faq#when-are-payments-taken",
+    "https://supabase.com/docs/guides/platform/billing-faq#how-are-multiple-projects-billed-under-a-paid-organization"
+   ],
+   "top_score": 3.086419105529785,
+   "ms": 1116,
+   "rank_section": 2,
+   "rank_page": 2
+  },
+  {
+   "id": "a27",
+   "category": "platform",
+   "question": "what happens when I go over the pro plan quota with the spend cap on",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/platform/billing-faq#what-will-happen-when-i-exceed-the-pro-plan-quota-and-have-the-spend-cap-on"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/platform/billing-faq#what-will-happen-when-i-exceed-the-pro-plan-quota-and-have-the-spend-cap-on",
+    "https://supabase.com/docs/guides/platform/cost-control#spend-cap",
+    "https://supabase.com/docs/guides/platform/project-transfer/what-changes#billing",
+    "https://supabase.com/docs/guides/platform/billing-faq#quotas-and-spend-caps",
+    "https://supabase.com/docs/guides/platform/billing-faq#what-will-happen-when-i-exceed-the-free-plan-quota"
+   ],
+   "top_score": 8.287032127380371,
+   "ms": 905,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a28",
+   "category": "queues",
+   "question": "how do I change the visibility timeout of a pgmq message",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/queues/pgmq#utilities"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/queues/pgmq#utilities",
+    "https://supabase.com/docs/guides/queues/api#pgmq_publicreadqueue_name-sleep_seconds-n",
+    "https://supabase.com/docs/guides/queues/api#pgmq_publicsendqueue_name-message-sleep_seconds",
+    "https://supabase.com/docs/guides/database/extensions/http#request-timeout",
+    "https://supabase.com/docs/guides/queues/pgmq#utilities"
+   ],
+   "top_score": 6.387007713317871,
+   "ms": 1571,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a29",
+   "category": "queues",
+   "question": "create a queue with pgmq in sql",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/queues/pgmq#queue-management"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/queues/quickstart#create-queues",
+    "https://supabase.com/docs/guides/queues/api",
+    "https://supabase.com/docs/guides/queues/pgmq#queue-management",
+    "https://supabase.com/docs/guides/ai/automatic-embeddings#step-3-create-queue-and-triggers",
+    "https://supabase.com/docs/guides/database/extensions/pgmq"
+   ],
+   "top_score": 7.733457565307617,
+   "ms": 1436,
+   "rank_section": 3,
+   "rank_page": 3
+  },
+  {
+   "id": "a30",
+   "category": "realtime",
+   "question": "where can i see how many realtime clients are connected",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/realtime/reports#connected-clients"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/realtime/reports#connected-clients",
+    "https://supabase.com/docs/guides/realtime/settings#max-concurrent-clients",
+    "https://supabase.com/docs/guides/database/connection-management#configuring-supavisors-pool-size",
+    "https://supabase.com/docs/guides/realtime/architecture#global-cluster",
+    "https://supabase.com/docs/guides/realtime/reports#actions-you-can-take"
+   ],
+   "top_score": 5.477496147155762,
+   "ms": 1419,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a31",
+   "category": "realtime",
+   "question": "how many realtime messages are included on the free plan",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/realtime/pricing#messages"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/realtime/pricing#messages",
+    "https://supabase.com/docs/guides/platform/manage-your-usage/realtime-messages#pricing",
+    "https://supabase.com/docs/guides/realtime/limits#limits-by-plan",
+    "https://supabase.com/docs/guides/platform/billing-on-supabase#variable-usage-fees-and-quotas",
+    "https://supabase.com/docs/guides/platform/manage-your-usage/realtime-messages#within-quota"
+   ],
+   "top_score": 5.784067153930664,
+   "ms": 1368,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a32",
+   "category": "realtime",
+   "question": "can i send a broadcast message with a plain http request",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/realtime/broadcast#broadcast-using-the-rest-api"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/realtime/broadcast#send-messages-using-rest-calls",
+    "https://supabase.com/docs/guides/realtime/broadcast#broadcast-using-the-rest-api",
+    "https://supabase.com/docs/guides/realtime/broadcast#how-broadcast-works",
+    "https://supabase.com/docs/guides/functions/development-tips#sending-realtime-messages",
+    "https://supabase.com/docs/guides/realtime/broadcast#how-broadcast-works"
+   ],
+   "top_score": 5.381906986236572,
+   "ms": 1406,
+   "rank_section": 2,
+   "rank_page": 1
+  },
+  {
+   "id": "a33",
+   "category": "security",
+   "question": "my api key leaked, what should I do first",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/security/rotate-leaked-api-keys#prerequisites"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/security/rotate-leaked-api-keys",
+    "https://supabase.com/docs/guides/getting-started/api-keys#handling-secret-keys-safely",
+    "https://supabase.com/docs/guides/security/rotate-leaked-api-keys#create-a-new-secret-key",
+    "https://supabase.com/docs/guides/security/rotate-leaked-api-keys#procedure",
+    "https://supabase.com/docs/guides/security/rotate-leaked-api-keys#prerequisites"
+   ],
+   "top_score": 5.583262920379639,
+   "ms": 1364,
+   "rank_section": 5,
+   "rank_page": 1
+  },
+  {
+   "id": "a34",
+   "category": "security",
+   "question": "how do I block npm packages published in the last 7 days",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/security/npm-security#npm"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/security/npm-security#what-to-do-today",
+    "https://supabase.com/docs/guides/security/npm-security#pnpm-recommended",
+    "https://supabase.com/docs/guides/security/npm-security#bun",
+    "https://supabase.com/docs/guides/security/npm-security#what-supabase-does-on-its-side",
+    "https://supabase.com/docs/guides/security/npm-security#npm"
+   ],
+   "top_score": 4.428194999694824,
+   "ms": 1487,
+   "rank_section": 5,
+   "rank_page": 1
+  },
+  {
+   "id": "a35",
+   "category": "security",
+   "question": "is supabase removing cbc cipher suites",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/security/tls#removal-of-cbc-mode-ciphers"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/security/tls",
+    "https://supabase.com/docs/guides/security/tls#affected-clients",
+    "https://supabase.com/docs/guides/security/tls#removal-of-cbc-mode-ciphers",
+    "https://supabase.com/docs/guides/security/tls#unaffected-connections",
+    "https://supabase.com/docs/guides/security/tls#prepare-for-the-removal"
+   ],
+   "top_score": 8.26577091217041,
+   "ms": 1618,
+   "rank_section": 3,
+   "rank_page": 1
+  },
+  {
+   "id": "a36",
+   "category": "self-hosting",
+   "question": "self hosted send sms hook never fires",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/self-hosting/self-hosted-auth-hooks#step-by-step-http-endpoint-hook"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/self-hosting/self-hosted-auth-hooks#step-by-step-http-endpoint-hook",
+    "https://supabase.com/docs/guides/self-hosting/self-hosted-auth-hooks",
+    "https://supabase.com/docs/guides/auth/auth-hooks#developing",
+    "https://supabase.com/docs/guides/auth/auth-hooks/send-sms-hook",
+    "https://supabase.com/docs/guides/self-hosting/self-hosted-auth-hooks#step-6-verify-the-hook-fires"
+   ],
+   "top_score": 5.424617290496826,
+   "ms": 1638,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a37",
+   "category": "self-hosting",
+   "question": "copy all storage buckets from supabase platform to my self hosted instance",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/self-hosting/copy-from-platform-s3#step-4-copy-objects"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/self-hosting/copy-from-platform-s3",
+    "https://supabase.com/docs/guides/self-hosting/copy-from-platform-s3#before-you-begin",
+    "https://supabase.com/docs/guides/self-hosting/copy-from-platform-s3#step-2-create-buckets-on-self-hosted",
+    "https://supabase.com/docs/guides/self-hosting/copy-from-platform-s3#step-4-copy-objects",
+    "https://supabase.com/docs/guides/self-hosting/restore-from-platform#step-2-back-up-your-platform-database"
+   ],
+   "top_score": 8.174736976623535,
+   "ms": 1683,
+   "rank_section": 4,
+   "rank_page": 1
+  },
+  {
+   "id": "a38",
+   "category": "api",
+   "question": "what does error PGRST122 mean",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/api/rest/postgrest-error-codes#api-requests"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/api/rest/postgrest-error-codes#api-requests",
+    "https://supabase.com/docs/guides/api/rest/postgrest-error-codes#api-requests",
+    "https://supabase.com/docs/guides/api/rest/postgrest-error-codes#api-requests",
+    "https://supabase.com/docs/guides/api/rest/postgrest-error-codes#api-requests",
+    "https://supabase.com/docs/guides/api/rest/postgrest-error-codes#api-requests"
+   ],
+   "top_score": 5.170467376708984,
+   "ms": 2152,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a39",
+   "category": "auth",
+   "question": "how do i reset a users pasword",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/auth/passwords#resetting-a-password"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/auth/passwords#resetting-a-password",
+    "https://supabase.com/docs/guides/local-development/customizing-email-templates#authemailtemplaterecovery",
+    "https://supabase.com/docs/guides/auth/rate-limits#per-user",
+    "https://supabase.com/docs/guides/auth/auth-anonymous/convert",
+    "https://supabase.com/docs/guides/realtime/postgres-changes#let-signed-in-users-read-their-own-rows"
+   ],
+   "top_score": 2.0593364238739014,
+   "ms": 1453,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a40",
+   "category": "auth",
+   "question": "webauthn_verification_failed",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/auth/passkeys#error-codes"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/auth/passkeys#error-codes",
+    "https://supabase.com/docs/guides/auth/passkeys#error-codes",
+    "https://supabase.com/docs/guides/auth/auth-hooks/password-verification-hook",
+    "https://supabase.com/docs/guides/auth/auth-hooks/mfa-verification-hook",
+    "https://supabase.com/docs/guides/auth/passkeys#error-codes"
+   ],
+   "top_score": 8.476988792419434,
+   "ms": 1427,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a41",
+   "category": "auth",
+   "question": "what does user_recovery_requested mean in the audit logs",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/auth/audit-logs#log-actions-reference"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/auth/audit-logs#log-actions-reference",
+    "https://supabase.com/docs/guides/auth/audit-logs#log-actions-reference",
+    "https://supabase.com/docs/guides/auth/audit-logs#log-actions-reference",
+    "https://supabase.com/docs/guides/auth/audit-logs#log-actions-reference",
+    "https://supabase.com/docs/guides/auth/audit-logs#log-actions-reference"
+   ],
+   "top_score": 5.805468559265137,
+   "ms": 1622,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a42",
+   "category": "auth",
+   "question": "turn off writing auth audit logs to the database",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/auth/audit-logs#configuring-audit-log-storage"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/auth/audit-logs#configuring-audit-log-storage",
+    "https://supabase.com/docs/guides/auth/audit-logs#storage-options",
+    "https://supabase.com/docs/guides/auth/audit-logs#storage-options",
+    "https://supabase.com/docs/guides/auth/audit-logs",
+    "https://supabase.com/docs/guides/database/extensions/pgaudit#monitoring-the-authusers-table"
+   ],
+   "top_score": 6.449888229370117,
+   "ms": 1205,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a43",
+   "category": "storage",
+   "question": "what's the max file size i can upload on the free plan",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/storage/uploads/file-limits#global-file-size"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/storage/uploads/file-limits#global-file-size",
+    "https://supabase.com/docs/guides/storage/uploads/s3-uploads#single-request-uploads",
+    "https://supabase.com/docs/guides/storage/uploads/s3-uploads#multipart-uploads",
+    "https://supabase.com/docs/guides/storage/production/scaling#limit-the-upload-size",
+    "https://supabase.com/docs/guides/platform/database-size#free-plan-behavior"
+   ],
+   "top_score": 7.629196643829346,
+   "ms": 1460,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a44",
+   "category": "storage",
+   "question": "how do i copy a file inside the same bucket",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/storage/management/copy-move-objects#copying-objects-within-the-same-bucket"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/storage/management/copy-move-objects#copying-objects-within-the-same-bucket",
+    "https://supabase.com/docs/guides/storage/management/copy-move-objects#copy-objects",
+    "https://supabase.com/docs/guides/storage/management/copy-move-objects#moving-objects-within-the-same-bucket",
+    "https://supabase.com/docs/guides/storage/management/copy-move-objects#copying-objects-across-buckets",
+    "https://supabase.com/docs/guides/storage/uploads/standard-uploads#2-upload-to-the-signed-url"
+   ],
+   "top_score": 7.904282569885254,
+   "ms": 1534,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "a45",
+   "category": "storage",
+   "question": "which characters are allowed in storage file names",
+   "answerable": true,
+   "expected": [
+    "https://supabase.com/docs/guides/storage/uploads/file-limits#file-name-restrictions"
+   ],
+   "retrieved": [
+    "https://supabase.com/docs/guides/storage/uploads/file-limits#file-name-restrictions",
+    "https://supabase.com/docs/guides/storage/uploads/file-limits#file-name-restrictions",
+    "https://supabase.com/docs/guides/storage/schema/helper-functions#storagefilename",
+    "https://supabase.com/docs/guides/storage/schema/helper-functions#storageallow_only_operation",
+    "https://supabase.com/docs/guides/storage/uploads/file-limits#file-name-restrictions"
+   ],
+   "top_score": 7.987137794494629,
+   "ms": 1469,
+   "rank_section": 1,
+   "rank_page": 1
+  },
+  {
+   "id": "u01",
+   "category": "none",
+   "question": "how do I write Firestore security rules",
+   "answerable": false,
+   "expected": [],
+   "retrieved": [
+    "https://supabase.com/docs/guides/auth/third-party/firebase-auth#write-rls-policies-for-firebase-users",
+    "https://supabase.com/docs/guides/storage/quickstart#add-security-rules",
+    "https://supabase.com/docs/guides/database/postgres/testing-row-level-security#write-quality-tests-with-agents",
+    "https://supabase.com/docs/guides/auth/third-party/firebase-auth#adding-an-extra-layer-of-security-to-your-projects-rls-policies-self-hosting-only",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security#write-a-policy-for-each-operation"
+   ],
+   "top_score": 1.9715304374694824,
+   "ms": 1198,
+   "rank_section": null,
+   "rank_page": null
+  },
+  {
+   "id": "u02",
+   "category": "none",
+   "question": "what's the best pizza topping",
+   "answerable": false,
+   "expected": [],
+   "retrieved": [
+    "https://supabase.com/docs/guides/database/extensions/postgis#inserting-data",
+    "https://supabase.com/docs/guides/database/extensions/postgis#order-by-distance",
+    "https://supabase.com/docs/guides/ai/structured-unstructured#choosing-the-right-model",
+    "https://supabase.com/docs/guides/platform/sso/testing-best-practices",
+    "https://supabase.com/docs/guides/platform/sso#testing-and-best-practices"
+   ],
+   "top_score": -10.287627220153809,
+   "ms": 1514,
+   "rank_section": null,
+   "rank_page": null
+  },
+  {
+   "id": "u03",
+   "category": "none",
+   "question": "how to configure Redis cluster failover on AWS ElastiCache",
+   "answerable": false,
+   "expected": [],
+   "retrieved": [
+    "https://supabase.com/docs/guides/self-hosting/self-hosted-s3#using-aws-s3",
+    "https://supabase.com/docs/guides/self-hosting/self-hosted-proxy-https#oauth-callback-url-mismatch",
+    "https://supabase.com/docs/guides/platform/privatelink#step-1-add-connection",
+    "https://supabase.com/docs/guides/self-hosting/self-hosted-s3#how-to-configure-an-s3-backend",
+    "https://supabase.com/docs/guides/functions/examples/amazon-bedrock-image-generator#setup"
+   ],
+   "top_score": -1.7761353254318237,
+   "ms": 1206,
+   "rank_section": null,
+   "rank_page": null
+  },
+  {
+   "id": "u04",
+   "category": "none",
+   "question": "can you write me a poem about databases",
+   "answerable": false,
+   "expected": [],
+   "retrieved": [
+    "https://supabase.com/docs/guides/ai/examples/image-search-openai-clip#create-embeddings-for-your-images",
+    "https://supabase.com/docs/guides/ai/examples/image-search-openai-clip#create-a-new-python-project-with-poetry",
+    "https://supabase.com/docs/guides/ai/examples/semantic-image-search-amazon-titan#create-a-new-python-project-with-poetry",
+    "https://supabase.com/docs/guides/ai/examples/semantic-image-search-amazon-titan#create-embeddings-for-your-images",
+    "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/database-token-access-for-trusted-partners#step-1-add-database-token-access-to-your-oauth-app"
+   ],
+   "top_score": -1.5244345664978027,
+   "ms": 1566,
+   "rank_section": null,
+   "rank_page": null
+  },
+  {
+   "id": "u05",
+   "category": "none",
+   "question": "how do I reset my Gmail password",
+   "answerable": false,
+   "expected": [],
+   "retrieved": [
+    "https://supabase.com/docs/guides/auth/passwords#resetting-a-password",
+    "https://supabase.com/docs/guides/auth/auth-email-templates#hosted-projects",
+    "https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook#what-to-send",
+    "https://supabase.com/docs/guides/local-development/customizing-email-templates#authemailtemplaterecovery",
+    "https://supabase.com/docs/guides/auth/auth-anonymous/convert#link-an-email--phone-identity"
+   ],
+   "top_score": 5.7894182205200195,
+   "ms": 1963,
+   "rank_section": null,
+   "rank_page": null
+  },
+  {
+   "id": "u06",
+   "category": "none",
+   "question": "what's the weather tomorrow",
+   "answerable": false,
+   "expected": [],
+   "retrieved": [
+    "https://supabase.com/docs/guides/cron/quickstart#run-a-vacuum-every-day",
+    "https://supabase.com/docs/guides/queues/api#pgmq_publicreadqueue_name-sleep_seconds-n",
+    "https://supabase.com/docs/guides/cron/quickstart#delete-data-every-week",
+    "https://supabase.com/docs/guides/auth/auth-hooks/send-sms-hook",
+    "https://supabase.com/docs/guides/platform/webhooks/events#project-events"
+   ],
+   "top_score": -11.305216789245605,
+   "ms": 2212,
+   "rank_section": null,
+   "rank_page": null
+  },
+  {
+   "id": "u07",
+   "category": "none",
+   "question": "how do I center a div in CSS",
+   "answerable": false,
+   "expected": [],
+   "retrieved": [
+    "https://supabase.com/docs/guides/database/connecting-to-postgres#quickstarts",
+    "https://supabase.com/docs/guides/functions/examples/og-image#code",
+    "https://supabase.com/docs/guides/observability/log-field-reference#fields-by-source",
+    "https://supabase.com/docs/guides/ai#examples",
+    "https://supabase.com/docs/guides/getting-started/tutorials/with-nuxt-3#app-styling-optional"
+   ],
+   "top_score": -1.3131685256958008,
+   "ms": 2086,
+   "rank_section": null,
+   "rank_page": null
+  },
+  {
+   "id": "u08",
+   "category": "none",
+   "question": "how do I install Microsoft Office",
+   "answerable": false,
+   "expected": [],
+   "retrieved": [
+    "https://supabase.com/docs/guides/auth/social-sign-in/auth-azure#register-an-application",
+    "https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore#before-you-begin",
+    "https://supabase.com/docs/guides/getting-started/quickstarts/unity#install-the-client-library",
+    "https://supabase.com/docs/guides/auth/social-sign-in/auth-azure#configure-a-tenant-url-optional",
+    "https://supabase.com/docs/guides/local-development/cli-workflows#before-you-begin"
+   ],
+   "top_score": -1.8044016361236572,
+   "ms": 1485,
+   "rank_section": null,
+   "rank_page": null
+  },
+  {
+   "id": "u09",
+   "category": "none",
+   "question": "what is the refund policy for AWS Lightsail",
+   "answerable": false,
+   "expected": [],
+   "retrieved": [
+    "https://supabase.com/docs/guides/platform/aws-marketplace/faq#how-to-cancel-your-aws-marketplace-subscription",
+    "https://supabase.com/docs/guides/platform/aws-marketplace/faq",
+    "https://supabase.com/docs/guides/platform/aws-marketplace/getting-started#before-you-start",
+    "https://supabase.com/docs/guides/platform/aws-marketplace/faq#the-payment-for-completing-the-subscription-on-the-aws-marketplace-fails",
+    "https://supabase.com/docs/guides/platform/billing-faq#are-marketplace-purchases-affected"
+   ],
+   "top_score": -1.1961337327957153,
+   "ms": 1327,
+   "rank_section": null,
+   "rank_page": null
+  },
+  {
+   "id": "u10",
+   "category": "none",
+   "question": "help",
+   "answerable": false,
+   "expected": [],
+   "retrieved": [
+    "https://supabase.com/docs/guides/observability/cli-logs#command-options",
+    "https://supabase.com/docs/guides/deployment/branching/troubleshooting#getting-help",
+    "https://supabase.com/docs/guides/platform/delete-project#need-help",
+    "https://supabase.com/docs/guides/platform/sso/testing-best-practices#need-help",
+    "https://supabase.com/docs/guides/local-development/local-and-hosted-projects#command-kinds"
+   ],
+   "top_score": -0.9744255542755127,
+   "ms": 1639,
+   "rank_section": null,
+   "rank_page": null
+  }
+ ]
+}

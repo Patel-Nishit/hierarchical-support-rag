@@ -83,9 +83,12 @@ def slugify(heading: str) -> str:
     return re.sub(r"\s+", "-", s)
 
 
+MD_LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")  # "[pg_cron](/docs/...)" -> "pg_cron"
+
+
 def make_section(raw_heading: str) -> Section:
     m = CUSTOM_ANCHOR.search(raw_heading)
-    heading = CUSTOM_ANCHOR.sub("", raw_heading)
+    heading = MD_LINK.sub(r"\1", CUSTOM_ANCHOR.sub("", raw_heading))
     return Section(heading=heading, anchor=m.group(1) if m else slugify(heading))
 
 

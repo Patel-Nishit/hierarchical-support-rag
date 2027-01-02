@@ -57,6 +57,29 @@ uv run chat --thread demo "what does error PGRST122 mean"
 uv run chat --thread demo "how do I fix it?"  # follow-up, resolved from saved history
 ```
 
+## Evaluation
+
+`evals/golden.jsonl` has 55 hand-written questions: 45 answerable, 3 from each docs area plus error-code and identifier
+questions, each labelled with the section that answers it, and 10 that the docs can't answer (other products, chit-chat, "help").
+Questions are phrased the way users type them, typos included, not copied from headings.
+
+**Retrieval** (`uv run eval-retrieval`, no LLM, about 1 minute):
+
+| | section hit@1 | section hit@5 | section MRR | page hit@5 |
+|---|---|---|---|---|
+| hybrid (vector + keyword + identifier, RRF) | 0.38 | 0.71 | 0.49 | 0.89 |
+| + cross-encoder rerank | **0.62** | **0.96** | **0.74** | **0.98** |
+
+The reranker costs about 1.4 s per query and lifts section hit@5 by 25 points. The eval also found two bugs, both now fixed:
+- Headings that contain links, such as `### ... with [pg_cron](/docs/...)`, produced broken anchors.
+- "How do I reset my Gmail password" scored 5.8 against Supabase's password-reset docs, high enough to get past the score gate. The rewrite step now also flags off-topic questions, and those skip search entirely.
+
+**End to end** (`uv run eval-rag`): runs every question through the LangGraph pipeline, then scores:
+- route accuracy (answers the answerable questions, refuses the rest) and citation accuracy, with no LLM;
+- RAGAS faithfulness, answer relevancy and context recall, judged by a different Gemini model than the one answering.
+
+Answers are saved before judging, so `--judge-only` can re-score them after a quota cutoff without regenerating.
+
 ## Run it
 
 Needs Python 3.12, [uv](https://docs.astral.sh/uv/) and Postgres 16 with pgvector.
@@ -71,5 +94,7 @@ uv sync
 uv run check-db          # Postgres + pgvector smoke test
 uv run ingest            # full pipeline; re-runs only embed what changed
 uv run search "what is PGRST122"
+uv run eval-retrieval    # retrieval metrics on evals/golden.jsonl
+uv run eval-rag          # end-to-end + RAGAS (uses Gemini quota)
 uv run pytest
 ```

@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      # Unit tests mock the LLM and the database: no keys or Postgres needed.
+      # shortcut: the retrieval eval gate (eval-retrieval --min-hit5) runs locally only; it needs Postgres +
+      # a full ingest. Move it here once the docs commit is pinned and the enrichment cache is committed.
+      - run: uv run pytest -q
+        env:
+          LANGSMITH_TRACING: "false"

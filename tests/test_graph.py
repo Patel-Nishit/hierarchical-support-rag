@@ -42,7 +42,7 @@ def run(monkeypatch):
     return _run
 
 
-REWRITE = g.Rewrite(standalone_question="how do I reset a password", is_follow_up=False, topic_shift=False)
+REWRITE = g.Rewrite(standalone_question="how do I reset a password", is_follow_up=False, topic_shift=False, on_topic=True)
 
 
 def test_grounded_answer_keeps_only_real_citations(run):
@@ -83,3 +83,10 @@ def test_follow_up_sees_history(run):
     last_rewrite = [p for p in fake.prompts if "standalone search question" in p][-1]
     assert "reset a password by email" in last_rewrite  # turn 1 is in the history of turn 2
     assert len(state["messages"]) == 4  # human, ai, human, ai kept by the checkpointer
+
+
+def test_off_topic_flag_skips_search(run, monkeypatch):
+    off = g.Rewrite(standalone_question="how do I reset my Gmail password", is_follow_up=False, topic_shift=False, on_topic=False)
+    state, fake = run("how do I reset my Gmail password", scores=(5.8,), rewrite=off)
+    assert state["route"] == "out_of_scope"
+    assert not state.get("hits")  # never searched, so a high score on Supabase's reset docs can't leak through
