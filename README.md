@@ -35,6 +35,28 @@ Early check on 13 hand-picked support questions (full eval set comes later):
 
 `BAAI/bge-reranker-base` scored lower (MRR 0.73-0.76) and was 3-6x slower, so the smaller MiniLM cross-encoder is the default.
 
+## Chat pipeline (LangGraph)
+
+```
+rewrite ─> retrieve ─┬─ top score >= 1.5 ─> answer ─┬─ grounded, valid citations ─> reply
+  (LLM)    (hybrid)  │                     (LLM)    └─ not answerable ──────┐
+                     └─ top score <  1.5 ───────────────────────────────> clarify (no LLM)
+```
+
+- **rewrite**: follow-up to standalone question, typo fix, topic-shift flag (structured output)
+- **retrieve**: vector + keyword + exact-identifier search, RRF, cross-encoder rerank, parent expansion
+- **guardrail**: reranker-score gate before the LLM; after it, the model's `answerable` flag and
+  citation check (invented source numbers are dropped). Off-topic (< -3) gets an out-of-scope reply.
+- **memory**: LangGraph `PostgresSaver` in the same database; `--thread` resumes a conversation
+- **tracing**: LangSmith via LangChain plus `@traceable` on search, fusion, rerank and expansion
+- **degrades, never crashes**: LLM down or out of quota -> links to the best matching docs
+
+```bash
+uv run chat                                  # interactive
+uv run chat --thread demo "what does error PGRST122 mean"
+uv run chat --thread demo "how do I fix it?"  # follow-up, resolved from saved history
+```
+
 ## Run it
 
 Needs Python 3.12, [uv](https://docs.astral.sh/uv/) and Postgres 16 with pgvector.
