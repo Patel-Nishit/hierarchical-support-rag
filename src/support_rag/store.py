@@ -66,5 +66,24 @@ def upsert(conn: psycopg.Connection, chunks: list[Chunk], vectors: list[list[flo
         )
 
 
+# For rows whose embed_text (and so embedding) is unchanged: metadata can still change,
+# e.g. has_summary on part 2 of a page whose summary landed in part 1.
+REFRESH = """
+UPDATE chunks SET node_id = %s, parent_id = %s, level = %s, text = %s, metadata = %s::jsonb, updated_at = now()
+WHERE id = %s AND (metadata, text, node_id, parent_id) IS DISTINCT FROM (%s::jsonb, %s, %s, %s)
+"""
+
+
+def refresh(conn: psycopg.Connection, chunks: list[Chunk]) -> int:
+    """Update non-embedding columns in place; returns how many rows actually changed."""
+    with conn.cursor() as cur:
+        changed = 0
+        for c in chunks:
+            m = json.dumps(c.metadata)
+            cur.execute(REFRESH, (c.node_id, c.parent_id, c.level, c.text, m, c.id, m, c.text, c.node_id, c.parent_id))
+            changed += cur.rowcount
+    return changed
+
+
 def delete(conn: psycopg.Connection, ids: list[str]) -> None:
     conn.execute("DELETE FROM chunks WHERE id = ANY(%s)", (ids,))

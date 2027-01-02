@@ -39,8 +39,11 @@ def main() -> None:
         conn.commit()
         old = store.existing_hashes(conn)
         todo = [c for c in chunks if old.get(c.id) != c.metadata["content_hash"]]
+        same = [c for c in chunks if old.get(c.id) == c.metadata["content_hash"]]
         stale = list(old.keys() - {c.id for c in chunks})
-        print(f"[4/5] embed: {len(chunks) - len(todo)} unchanged, {len(todo)} new or changed")
+        print(f"[4/5] embed: {len(same)} unchanged, {len(todo)} new or changed")
+        print(f"  metadata refreshed on {store.refresh(conn, same)} unchanged rows")
+        conn.commit()
 
         for i in range(0, len(todo), BATCH):
             batch = todo[i : i + BATCH]
