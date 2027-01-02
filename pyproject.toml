@@ -6,7 +6,11 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "google-genai>=3.12.0",
-    "psycopg[binary]>=3.2",
+    "langchain-google-genai>=4.6.1",
+    "langgraph>=1.3.6",
+    "langgraph-checkpoint-postgres>=3.3.1",
+    "langsmith>=0.18.5",
+    "psycopg[binary,pool]>=3.2",
     "pydantic-settings>=2.4",
     "pyyaml>=6.0.5",
     "sentence-transformers>=6.3.0",
@@ -21,6 +25,7 @@ chunk-docs = "support_rag.chunk:main"
 enrich-docs = "support_rag.enrich:main"
 ingest = "support_rag.ingest:main"
 search = "support_rag.retrieve:main"
+chat = "support_rag.chat:main"
 
 [build-system]
 requires = ["hatchling"]

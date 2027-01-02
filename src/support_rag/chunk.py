@@ -28,8 +28,12 @@ OUT_FILE = Path("data/chunks/chunks.jsonl")
 MAX_CHARS = 1500
 
 FENCE = re.compile(r"(^\s*```.*?^\s*```[^\n]*$)", re.S | re.M)
-BOLD_TERM = re.compile(r"^\s*[-*]\s+\*\*([^*]{2,40})\*\*\s*[:—–-]\s+(.{30,})$", re.M)
-TABLE_HEADER = re.compile(r"^\|\s*(term|name|field|parameter|option|setting|code|error)\s*\|", re.I)
+# "- **Term**: definition", also "- **Term** (optional) - definition"
+BOLD_TERM = re.compile(r"^\s*[-*]\s+\*\*([^*]{2,40})\*\*(?:\s*\([^)]{1,40}\))?\s*[:—–-]\s+(.{30,})$", re.M)
+# A table is a definition list when its LAST column explains the first, whatever the first is called
+# (Action, Variable, Claim, Command...). Found by surveying all table headers in the docs.
+DEFINITION_COLUMN = re.compile(r"^(description|meaning|what it does|explanation|purpose|details)$", re.I)
+TABLE_SEPARATOR = re.compile(r"^\|?\s*:?-{3,}")
 
 
 @dataclass
@@ -96,8 +100,10 @@ def extract_terms(text: str) -> list[tuple[str, str, str]]:
             terms.append((term, m.group(2).strip(), "bold_list"))
 
     lines = text.splitlines()
-    for i, line in enumerate(lines):
-        if TABLE_HEADER.match(line.strip()):
+    for i, line in enumerate(lines[:-1]):
+        header = [c.strip() for c in line.strip().strip("|").split("|")]
+        is_table = line.strip().startswith("|") and TABLE_SEPARATOR.match(lines[i + 1].strip())
+        if is_table and len(header) >= 2 and DEFINITION_COLUMN.match(header[-1]):
             for row in lines[i + 2 :]:  # skip the |---|---| separator
                 cells = [c.strip() for c in row.strip().strip("|").split("|")]
                 if not row.strip().startswith("|") or len(cells) < 2:

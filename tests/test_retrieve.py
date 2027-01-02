@@ -2,7 +2,7 @@ import json
 from types import SimpleNamespace
 
 from support_rag import rerank as rr
-from support_rag.retrieve import Hit, rrf
+from support_rag.retrieve import Hit, identifiers, rrf
 
 
 def hit(id: str, text: str = "") -> Hit:
@@ -45,3 +45,8 @@ def test_llm_scores_validates_model_output():
     fake = SimpleNamespace(models=SimpleNamespace(generate_content=lambda **_: SimpleNamespace(text=json.dumps(reply))))
     scores = rr.llm_scores("q", [hit("a"), hit("b"), hit("c")], client=fake)
     assert scores == [1.0, 0.8, 0.0]  # 42 clamped to 10, index 7 ignored, skipped passage = 0
+
+
+def test_identifiers_pick_out_codes_not_words_or_numbers():
+    q = "what does PGRST122 mean, and user_recovery_requested, every 5 minutes in 2025?"
+    assert identifiers(q) == ["PGRST122", "user_recovery_requested"]

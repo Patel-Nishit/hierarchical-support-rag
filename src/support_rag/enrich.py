@@ -36,6 +36,14 @@ Return:
   Leave out feature lists, UI labels and step names."""
 
 
+class QuotaExhausted(Exception):
+    """The daily free-tier cap is used up. Retrying won't help until it resets."""
+
+
+def is_daily_quota(e: Exception) -> bool:
+    return "429" in str(e) and "PerDay" in str(e)
+
+
 class PageEnrichment(BaseModel):
     summary: str
     real_terms: list[int] = Field(default_factory=list)
@@ -71,7 +79,9 @@ def call_llm(client, prompt: str, retries: int = 5) -> PageEnrichment:
                 config={"response_mime_type": "application/json", "response_schema": PageEnrichment},
             )
             return PageEnrichment.model_validate_json(resp.text)  # validate: never trust LLM JSON blindly
-        except Exception as e:  # rate limits (429) and transient 5xx: back off and retry
+        except Exception as e:  # per-minute limits (429) and busy servers (503): back off and retry
+            if is_daily_quota(e):
+                raise QuotaExhausted(str(e)[:200]) from e
             if attempt == retries - 1:
                 raise
             wait = 2 ** attempt * 5
@@ -98,7 +108,16 @@ def enrich(pages: list[Page]) -> dict[str, dict]:
     gap = 60 / settings.llm_requests_per_minute
     for i, (p, prompt, h) in enumerate(todo, 1):
         start = time.monotonic()
-        out = call_llm(client, prompt)
+        try:
+            out = call_llm(client, prompt)
+        except QuotaExhausted:
+            # Enrichment is optional: stop here, keep what's cached, let chunk/embed/store run.
+            print(f"  daily quota for {settings.llm_model} used up after {i - 1} pages; "
+                  f"{len(todo) - i + 1} left for the next run")
+            break
+        except Exception as e:
+            print(f"  skipped {p.path}: {type(e).__name__}: {str(e)[:120]}")  # retried 5 times already
+            continue
         terms = bold_terms(p)
         row = {
             "path": p.path,

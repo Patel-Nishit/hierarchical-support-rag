@@ -15,6 +15,16 @@ def test_split_hard_cuts_oversized_block():
     assert [len(p) for p in pieces] == [200, 200, 100]
 
 
+def test_extract_terms_table_by_last_column_and_bracketed_bullets():
+    text = (
+        "- **Postgres database** (optional) - Stored in the audit_log_entries table, searchable via SQL.\n\n"
+        "| Action | Description |\n| --- | --- |\n| `user_deleted` | User account deleted |\n\n"
+        "| Name | Type | Default |\n|---|---|---|\n| `timeout` | int | 30 |\n"  # last column is not a definition
+    )
+    terms = extract_terms(text)
+    assert [(t, s) for t, _, s in terms] == [("Postgres database", "bold_list"), ("user_deleted", "table")]
+
+
 def test_extract_terms():
     text = (
         "- **RLS**: Row Level Security restricts which rows a user can read.\n"

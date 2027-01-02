@@ -12,6 +12,7 @@ import os
 from functools import cache
 from typing import TYPE_CHECKING
 
+from langsmith import traceable
 from pydantic import BaseModel
 
 from support_rag.config import settings
@@ -69,6 +70,7 @@ def llm_scores(query: str, hits: list["Hit"], client=None) -> list[float]:
     return scores
 
 
+@traceable(name="rerank")
 def rerank(query: str, hits: list["Hit"]) -> list["Hit"]:
     if not hits:
         return hits

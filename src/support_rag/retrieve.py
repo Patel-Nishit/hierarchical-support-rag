@@ -9,10 +9,12 @@ tokens embeddings blur (PGRST121 vs PGRST122, config names, function names).
 """
 
 import argparse
+import re
 import time
 from dataclasses import dataclass, field
 
 import psycopg
+from langsmith import traceable
 
 from support_rag.config import settings
 from support_rag.embed import embed_query
@@ -38,6 +40,21 @@ WITH q AS (
 )
 SELECT {COLUMNS} FROM chunks, q
 WHERE q.tsq IS NOT NULL AND tsv @@ q.tsq
+  AND (%(category)s::text IS NULL OR metadata->>'category' = %(category)s)
+ORDER BY ts_rank_cd(tsv, q.tsq) DESC
+LIMIT %(k)s
+"""
+
+# ts_rank has no IDF: in an OR query, chunks full of common words ("error", "code") outrank the one
+# chunk holding a rare code like PGRST122. So identifiers get their own exact-phrase search.
+IDENTIFIER = re.compile(r"\b(?=\w*[A-Za-z])(?=\w*[\d_])\w{3,}\b")  # letters + digit/underscore: PGRST122, user_deleted
+IDENTIFIER_SQL = f"""
+WITH q AS (
+    SELECT string_agg(phraseto_tsquery('english', t)::text, ' | ')::tsquery AS tsq
+    FROM unnest(%(idents)s::text[]) AS t
+)
+SELECT {COLUMNS} FROM chunks, q
+WHERE tsv @@ q.tsq
   AND (%(category)s::text IS NULL OR metadata->>'category' = %(category)s)
 ORDER BY ts_rank_cd(tsv, q.tsq) DESC
 LIMIT %(k)s
@@ -81,6 +98,20 @@ def _fetch(conn: psycopg.Connection, sql: str, params: dict) -> list[Hit]:
     return [Hit(*row) for row in conn.execute(sql, params).fetchall()]
 
 
+def _traced_fetch(name: str, conn: psycopg.Connection, sql: str, params: dict) -> list[Hit]:
+    return traceable(name=name, run_type="retriever")(_fetch)(conn, sql, params)
+
+
+@traceable(name="rrf_fusion")
+def fuse(**ranked: list[Hit]) -> list[Hit]:
+    return rrf({name: hits for name, hits in ranked.items() if hits})
+
+
+def identifiers(query: str) -> list[str]:
+    return list(dict.fromkeys(IDENTIFIER.findall(query)))
+
+
+@traceable(name="expand_to_parent")
 def expand(conn: psycopg.Connection, hits: list[Hit]) -> None:
     """Fill context (whole node) and parent_context (parent node) in one query."""
     ids = list({h.node_id for h in hits} | {h.parent_id for h in hits if h.parent_id})
@@ -90,19 +121,25 @@ def expand(conn: psycopg.Connection, hits: list[Hit]) -> None:
         h.parent_context = texts.get(h.parent_id, "") if h.parent_id else ""
 
 
+@traceable(run_type="retriever", name="hybrid_search")
 def search(query: str, k: int = 5, category: str | None = None, use_rerank: bool = True,
            conn: psycopg.Connection | None = None) -> list[Hit]:
     n = settings.candidates_per_retriever
     own = conn is None
     conn = conn or connect()
     try:
-        params = {"query": query, "qvec": str(embed_query(query)), "category": category, "k": n}
-        fused = rrf({
-            "vector": _fetch(conn, VECTOR_SQL, params),
-            "keyword": _fetch(conn, KEYWORD_SQL, params),
-        })
+        idents = identifiers(query)
+        params = {"query": query, "qvec": str(embed_query(query)), "category": category, "k": n, "idents": idents}
+        fused = fuse(
+            vector=_traced_fetch("vector_search", conn, VECTOR_SQL, params),
+            keyword=_traced_fetch("keyword_search", conn, KEYWORD_SQL, params),
+            identifier=_traced_fetch("identifier_search", conn, IDENTIFIER_SQL, params) if idents else [],
+        )
         m = settings.rerank_top_n
         ranked = rerank(query, fused[:m]) + fused[m:] if use_rerank else fused
+        if idents:  # the cross-encoder can't tell PGRST102 from PGRST122: an exact code match goes first
+            has = lambda h: any(re.search(rf"\b{re.escape(i)}\b", h.text, re.I) for i in idents)
+            ranked = sorted(ranked, key=lambda h: not has(h))  # stable: reranker order kept in each group
 
         top, seen = [], set()
         for h in ranked:  # several parts of one node can match: keep the best, the context has all parts
